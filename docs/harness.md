@@ -96,13 +96,30 @@ tests" are in the template's repository, which `.copier-answers.yml` names.
 ### Browser tests, `make e2e` and `.github/workflows/e2e.yml`
 
 - **Why:** What the other tests cannot see: layout, scrolling, dialogs, motion, print,
-  accessibility and hydration. They are not in `make check`, which runs each time Claude
-  stops, and in a CI workflow that installs no browser
+  accessibility, hydration, and what the Content Security Policy blocks. They are not in
+  `make check`, which runs each time Claude stops, and in a CI workflow that installs no
+  browser
 - **Proof:** All passed on 2027-01-01, on macOS, in the sandbox. CI has not run them yet.
   In the sandbox they failed on three bugs of the page, and passed once those were fixed
 - **Misses:** Browsers other than Chromium; the contrast of text over a gradient, as on
   the cards, which axe cannot decide; and whatever Claude breaks without running them. In
   the sandbox, Chromium runs in one process, which no reader's browser does
+
+### Ruleset on `main`, in the repository's settings on GitHub
+
+- **Why:** A broken page online. `.github/workflows/deploy.yml` deploys whatever reaches
+  `main` and tests nothing, so the gate is here: a pull request, with the checks `check`
+  and `e2e` passed on a branch that is up to date. The template's survey on CI advises a
+  ruleset for a public repository
+- **Proof:** None yet: it is not set up
+- **Misses:** A deploy from a laptop, and a change made in Cloudflare's dashboard. Whoever
+  administers the repository can switch it off, and no file here shows that. Nobody else
+  has to approve. Nothing looks at the site after a deploy
+- **Needs:** On GitHub, this ruleset without anyone who may bypass it, and only rebase
+  merges, which keep the checked commit messages. Also the environment `production`, for
+  `main` only, with the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The
+  token ends after a year, and deploys then fail until there is a new one. A renamed
+  check must be renamed in the ruleset too, or no pull request can be merged
 
 ### Format hook, `.claude/hooks/format.ts`
 
@@ -139,7 +156,7 @@ tests" are in the template's repository, which `.copier-answers.yml` names.
 
 - **Why:** A push that passed only on the machine it came from, or never ran the
   gate
-- **Proof:** None yet in this project
+- **Proof:** It ran and passed on 2027-01-01. It has refused nothing yet
 - **Misses:** macOS: it runs on Linux only, where Bash accepts syntax that Bash 3.2
   does not have
 
@@ -173,7 +190,8 @@ tests" are in the template's repository, which `.copier-answers.yml` names.
 
 - **A Dockerfile:** the project ships an image. The template's survey on Docker has
   one to start from.
-- **A secret scanner:** the first credential.
+- **A secret scanner of our own:** the repository becomes private. While it is public,
+  GitHub scans it and refuses a push with a known kind of secret, for free.
 - **An agent that cleans up on a schedule:** the same clean-up is asked for a third
   time, and somebody will read its pull requests. Each run uses up the plan.
 - **Agents that work for hours with nobody watching:** a container or a machine of their

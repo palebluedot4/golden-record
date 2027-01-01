@@ -1,23 +1,23 @@
-# The browser tests, which `make check` and so ci.yml leave out.
+# The browser tests, which `make check` and so ci.yml leave out. Only for pull
+# requests: nothing else reaches main, and deploy.yml builds the same source.
 name: Browser tests
 
 on:
-  push:
-    branches: [main]
   pull_request:
 
 permissions: {}
 
-# A new push to a pull request replaces its older run. Each commit on main has
-# a group of its own, so none is canceled or left unchecked.
+# A new push to a pull request replaces its older run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
+  # The ruleset on main asks for this name.
   e2e:
     name: e2e
-    runs-on: ubuntu-latest
+    # Fixed, because the browser needs libraries from this system's packages.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
