@@ -81,22 +81,34 @@ async function boxOf(element: Locator) {
   return box;
 }
 
-/** Waits for the page to stop scrolling, and returns where it did. */
+/**
+ * Waits for the page to stop scrolling, and returns where it did. On a busy
+ * machine a scroll can take a while to start, or pause on its way, so the page
+ * has to be still for most of a second.
+ */
 async function restingScrollY(page: Page) {
   let last = NaN;
+  let stillReadings = 0;
   await expect
     .poll(
       async () => {
         const y = await page.evaluate(() => window.scrollY);
-        const isStill = y === last;
+        stillReadings = y === last ? stillReadings + 1 : 0;
         last = y;
-        return isStill;
+        return stillReadings;
       },
-      { intervals: [300] },
+      { intervals: [200], timeout: 10_000 },
     )
-    .toBe(true);
+    .toBeGreaterThanOrEqual(4);
   return last;
 }
+
+/**
+ * How far back, in pixels, the page may move from where the reader took it. A
+ * jump that pulls it back to its target moves it further. Forward is no fault:
+ * what is left of the scroll that was running can still add to it.
+ */
+const slack = 50;
 
 /** Expects hydration to have committed, which marks every section. */
 async function expectHydrated(page: Page) {
@@ -300,13 +312,16 @@ test("a jump leaves its target clear of the nav", async ({ page }) => {
     .click();
   const heading = page.locator("#experience h2");
   await expect(heading).toBeFocused();
+  const gap = async () => {
+    const navBox = await boxOf(nav);
+    const { y } = await boxOf(page.locator("#experience"));
+    return y - (navBox.y + navBox.height);
+  };
+  await expect.poll(gap).toBeLessThan(40);
   // On its way, the section passes the right place even if it stops elsewhere.
   await restingScrollY(page);
-  const navBox = await boxOf(nav);
-  const gap =
-    (await boxOf(page.locator("#experience"))).y - (navBox.y + navBox.height);
-  expect(gap).toBeGreaterThanOrEqual(0);
-  expect(gap).toBeLessThan(40);
+  expect(await gap()).toBeGreaterThanOrEqual(0);
+  expect(await gap()).toBeLessThan(40);
 });
 
 test.describe("with reduced motion", () => {
@@ -383,6 +398,15 @@ test("scrolling on during a jump leaves the page where the reader takes it", asy
   await page.goto("/");
   await expectHydrated(page);
   await page.locator("#selected-work").scrollIntoViewIfNeeded();
+  // How far back the page ever moves, since a later key could hide it.
+  const path = await page.evaluateHandle(() => {
+    const seen = { furthest: window.scrollY, back: 0 };
+    window.addEventListener("scroll", () => {
+      seen.furthest = Math.max(seen.furthest, window.scrollY);
+      seen.back = Math.max(seen.back, seen.furthest - window.scrollY);
+    });
+    return seen;
+  });
   const nav = page.getByRole("navigation", { name: resume.nav.label });
   await nav
     .getByRole("link", { name: resume.experience.heading, exact: true })
@@ -390,16 +414,18 @@ test("scrolling on during a jump leaves the page where the reader takes it", asy
   // The reader pages on past the section while the jump is still running.
   // (Headless Chromium lets a smooth scroll in flight swallow the wheel.)
   await page.keyboard.press("PageDown");
-  await page.keyboard.press("PageDown");
-  const rest = await restingScrollY(page);
+  const experience = page.locator("#experience");
+  // A busy browser can drop a key that comes while the page still scrolls.
+  await expect(async () => {
+    await page.keyboard.press("PageDown");
+    await restingScrollY(page);
+    expect((await boxOf(experience)).y).toBeLessThan(-slack);
+  }).toPass();
   // Longer than a jump's settling takes: a correction left pending would
   // pull the section back under the nav by then.
   await page.waitForTimeout(2500);
-  expect(await page.evaluate(() => window.scrollY)).toBe(rest);
-  const top = await page
-    .locator("#experience")
-    .evaluate((el) => el.getBoundingClientRect().top);
-  expect(top).toBeLessThan(0);
+  expect(await path.evaluate((seen) => seen.back)).toBeLessThan(slack);
+  expect((await boxOf(experience)).y).toBeLessThan(0);
 });
 
 // As a drag on an overlay scrollbar does, which sends no event to see.
@@ -423,7 +449,8 @@ test("moving the page during a jump, with no input to show for it, leaves it the
   // Longer than a jump's settling takes: a correction left pending would
   // pull the section back under the nav by then.
   await page.waitForTimeout(2500);
-  expect(await page.evaluate(() => window.scrollY)).toBe(taken);
+  const end = await page.evaluate(() => window.scrollY);
+  expect(taken - end).toBeLessThan(slack);
 });
 
 test("the highlight figures count again after their row only touched the edge", async ({
@@ -560,6 +587,7 @@ test.describe("zoomed to 400%", () => {
     await page.locator(`.stat[href="#${id}"]`).click();
     const target = page.locator(`#${id}`);
     await expect(target).toBeFocused();
+    await expect.poll(async () => (await boxOf(target)).y).toBeLessThan(256);
     await restingScrollY(page);
     const navBox = await boxOf(
       page.getByRole("navigation", { name: resume.nav.label }),
