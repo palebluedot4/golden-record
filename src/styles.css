@@ -1493,7 +1493,7 @@ code {
   border-top: 1px solid rgb(139 127 184 / 0.14);
 }
 
-/* ---------- How I work: the paragraph, the practices, the panel ---------- */
+/* ---------- How I work: the paragraph, the panels ---------- */
 
 .how {
   display: flex;
@@ -1508,33 +1508,6 @@ code {
   line-height: 1.75;
   color: var(--text);
   text-wrap: pretty;
-}
-
-/* A project's name in the paragraph, in gold to tie it to its panel below. */
-.name-ref {
-  font-weight: 650;
-  color: var(--gold-light);
-}
-
-.practices {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 22px 32px;
-  padding-inline: 6px;
-}
-
-.practice dt {
-  font-size: 1rem;
-  font-weight: 650;
-  line-height: 1.4;
-  color: var(--gold-light);
-}
-
-.practice dd {
-  margin-top: 4px;
-  font-size: 0.94rem;
-  line-height: 1.6;
-  color: var(--text);
 }
 
 .how-examples {
@@ -2143,7 +2116,7 @@ code {
   .case,
   .fact,
   .entry,
-  .practice,
+  .project,
   .school-card {
     break-inside: avoid;
   }
