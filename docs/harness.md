@@ -106,8 +106,8 @@ tests" are in the template's repository, which `.copier-answers.yml` names.
   accessibility, hydration, and what the Content Security Policy blocks. They are not in
   `make check`, which runs each time Claude stops, and in a CI workflow that installs no
   browser
-- **Proof:** All passed on 2027-01-01, on macOS, in the sandbox. CI has not run them yet.
-  In the sandbox they failed on three bugs of the page, and passed once those were fixed
+- **Proof:** All passed on 2027-01-01, on macOS in the sandbox and on Linux in CI. In the
+  sandbox they failed on three bugs of the page, and passed once those were fixed
 - **Misses:** Browsers other than Chromium; the contrast of text over a gradient, as on
   the cards, which axe cannot decide; and whatever Claude breaks without running them. In
   the sandbox, Chromium runs in one process, which no reader's browser does
@@ -118,7 +118,8 @@ tests" are in the template's repository, which `.copier-answers.yml` names.
   `main` and tests nothing, so the gate is here: a pull request, with the checks `check`
   and `e2e` passed on a branch that is up to date. The template's survey on CI advises a
   ruleset for a public repository
-- **Proof:** None yet: it is not set up
+- **Proof:** Active since 2027-01-01, when the first pull request was merged with both
+  checks passed. It has refused nothing yet
 - **Misses:** A deploy from a laptop, and a change made in Cloudflare's dashboard. Whoever
   administers the repository can switch it off, and no file here shows that. Nobody else
   has to approve. Nothing looks at the site after a deploy

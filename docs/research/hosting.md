@@ -49,7 +49,7 @@ The owner chose the recommendation on 2027-01-01. The addresses are in [domain-l
 
 ### The first deploy, once, from the owner's machine
 
-`cf auth login`, `cf deploy ./dist --dry-run`, `cf deploy ./dist`. This creates the Worker and attaches the domain, so CI never needs the right to do either. Then `cf auth logout`. Compare the HTML the domain serves with `dist/index.html`.
+`cf auth login`, `cf deploy ./dist --dry-run`, `cf deploy ./dist`. This creates the Worker, so CI never needs the right to. Then `cf auth logout`. Compare the HTML the domain serves with `dist/index.html`.
 
 ## 1. What can cost money
 
@@ -181,10 +181,10 @@ Each field is in the [reference](https://developers.cloudflare.com/cf/projects/c
 
 ### The token
 
-- **Create:** an [account API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/), scope **Specified Workers**, this one Worker, **Individual Workers: Editor**. Nothing else. One token for each site.
-- **What it can do:** deploy this Worker. It cannot create or delete Workers, edit DNS, or reach R2 and billing ([roles](https://developers.cloudflare.com/workers/authorization/workers/), 2026-12-21). A leaked token could deface this site, and could add script code, which would still stop at the Free limit.
-- **Why not more:** creating a Worker needs product-level `Admin`, and attaching a domain needs `Workers Routes` `Write` on the zone. The owner does both once, by hand. Afterwards "you can deploy new Worker versions with only `Editor` access, as long as the deployment does not add, update, or remove that connection".
-- **To test:** both CLIs send the domain list at every deploy, and outside a terminal they allow themselves to override an existing DNS record (read in the published code of both versions). The sentence above says an unchanged list passes; the same page also says "Custom Domains do not currently support per-Worker roles". If CI is refused, add `Workers Routes: Write` for this zone only. UNVERIFIED until the first CI deploy.
+- **Create:** an [account API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) with two policies. Scope **Specified Workers**, this one Worker: **Individual Workers: Editor**. Scope **Specified Domains**, this one zone: **Workers Routes: Edit**. Nothing else. One token for each site.
+- **Why the second policy:** `cf` 1.4.0 sends the domain list at every deploy, also when it is unchanged. This survey first left the policy out, because Cloudflare says that "you can deploy new Worker versions with only `Editor` access, as long as the deployment does not add, update, or remove that connection" ([roles](https://developers.cloudflare.com/workers/authorization/workers/), 2026-12-21). On 2027-01-01 the first deploy from CI uploaded the files and then failed on the domain: "The zone \"resume.palebluedot4.dev\" does not exist on your account. [code: 10084]". With the policy the same run passed.
+- **What it can do:** deploy this Worker, and attach it to any name in this zone. It cannot create Workers or reach R2 and billing. A leaked token could deface this site, put it on other names of the zone, where `cf` may replace a DNS record that exists (read in its published code), and add script code, which would still stop at the Free limit.
+- **Why not more:** creating a Worker needs product-level `Admin`. The owner does that once, by hand.
 - **Short-lived credentials: not yet.** Cloudflare's guides for [Actions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) and [`cf`](https://developers.cloudflare.com/cf/ci/) know only a stored token. A [request for OIDC](https://github.com/cloudflare/wrangler-action/issues/402) was closed as completed in May 2026, but neither the action's README nor its changelog mentions it. Cloudflare's OIDC features are for Workers that call other services. Give the token an [expiry date](https://developers.cloudflare.com/fundamentals/api/how-to/restrict-tokens/) of a year.
 
 ### GitHub
@@ -229,7 +229,7 @@ They are in [public/_headers](../../public/_headers).
 
 ## Unverified and limits
 
-- Everything marked UNVERIFIED above. Of these, the first deploy from CI settles the token's scope.
+- Everything marked UNVERIFIED above.
 - UNVERIFIED: what happens when a Free account uses up its Workers Builds minutes. Not used here.
 - I saw no signed-in dashboard: names and places of settings are from the documentation.
 - Prices and terms are as shown to a visitor on the day above.
