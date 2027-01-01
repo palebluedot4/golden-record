@@ -461,6 +461,18 @@ for (const { kind, name, from } of [
     await expect(link).toBeFocused();
   });
 
+test.describe("on a very tall window", () => {
+  // A 4K screen on its side, less the browser's own bars. A tenth of it is
+  // taller than the last section and the footer.
+  test.use({ viewport: { width: 2160, height: 3700 } });
+
+  test("every section ends fully visible once scrolled to", async ({
+    page,
+  }) => {
+    await expectEverySectionShown(page, true);
+  });
+});
+
 test.describe("on a short window", () => {
   // A 1366 x 600 screen, less the browser's own bars.
   test.use({ viewport: { width: 1366, height: 460 } });
