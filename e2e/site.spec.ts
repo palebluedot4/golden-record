@@ -426,6 +426,40 @@ test("moving the page during a jump, with no input to show for it, leaves it the
   expect(await page.evaluate(() => window.scrollY)).toBe(taken);
 });
 
+test("the highlight figures count again after their row only touched the edge", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expectHydrated(page);
+  const figures = page.locator(".stat-figure .count-live");
+  const copy = resume.highlights.items.map((item) => item.figure);
+  // The first count, which starts at zero.
+  await expect(figures).not.toHaveText(copy);
+  await expect(figures).toHaveText(copy);
+  // The page scrolls by whole pixels, so the row is moved to end on one.
+  const end = await page.locator(".stats").evaluate((row) => {
+    const bottom = () => row.getBoundingClientRect().bottom + window.scrollY;
+    document.body.style.paddingTop = `${Math.ceil(bottom()) - bottom()}px`;
+    return bottom();
+  });
+  const scrollTo = (y: number) =>
+    page.evaluate((top) => {
+      window.scrollTo({ top, behavior: "instant" });
+    }, y);
+  await scrollTo(end + 600);
+  await expect(figures).not.toHaveText(copy);
+  await scrollTo(end);
+  // Long enough for the browser to report that the row touches the edge.
+  await page.waitForTimeout(300);
+  expect(
+    await page
+      .locator(".stats")
+      .evaluate((row) => row.getBoundingClientRect().bottom),
+  ).toBe(0);
+  await scrollTo(0);
+  await expect(figures).toHaveText(copy);
+});
+
 // The browser's own way to open a link in a new tab.
 for (const { kind, name, from } of [
   { kind: "the scroll cue", name: resume.scrollCue, from: "#top" },
