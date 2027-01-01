@@ -96,12 +96,13 @@ tests" are in the template's repository, which `.copier-answers.yml` names.
 ### Browser tests, `make e2e` and `.github/workflows/e2e.yml`
 
 - **Why:** What the other tests cannot see: layout, scrolling, dialogs, motion, print,
-  accessibility and hydration. They are not in `make check`, because the sandbox cannot start
-  a browser
-- **Proof:** All passed on 2027-01-01, on macOS. CI has not run them yet
+  accessibility and hydration. They are not in `make check`, which runs each time Claude
+  stops, and in a CI workflow that installs no browser
+- **Proof:** All passed on 2027-01-01, on macOS, in the sandbox. CI has not run them yet.
+  In the sandbox they failed on three bugs of the page, and passed once those were fixed
 - **Misses:** Browsers other than Chromium; the contrast of text over a gradient, as on
-  the cards, which axe cannot decide; and whatever Claude breaks between two runs, since
-  it cannot run them itself
+  the cards, which axe cannot decide; and whatever Claude breaks without running them. In
+  the sandbox, Chromium runs in one process, which no reader's browser does
 
 ### Format hook, `.claude/hooks/format.ts`
 
