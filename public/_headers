@@ -1,0 +1,12 @@
+# Response headers, which Cloudflare reads from here:
+# https://developers.cloudflare.com/workers/static-assets/headers/
+#
+# 'unsafe-inline' is for the style attributes and the <style> in the HTML.
+# Scripts come from our own files only.
+#
+# No long Cache-Control for /assets/: a rule also applies to a 404, which a browser
+# would then keep if it asked for a new file before a deploy had reached it.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff

@@ -4,25 +4,32 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resume, type Fact } from "../src/content/resume.ts";
 
-// Smoke tests of the built page, run by `make e2e` after a build. The copy
-// comes from src/content/resume.ts and index.html, never restated here.
+// Smoke tests of the built site, run by `make e2e` after a build. The page's
+// copy comes from src/content/resume.ts and index.html, never restated here.
 
 const dist = new URL("../dist/", import.meta.url);
 const source = new URL("../index.html", import.meta.url);
 
 // dist/ answers for the fake origin in playwright.config.ts; every other
 // request is refused, so the page loads nothing from the network, and the
-// console test catches it if it tries.
+// console test catches it if it tries. Each answer carries the site's Content
+// Security Policy, so that the same test catches what the policy blocks.
 test.beforeEach(async ({ context, baseURL }) => {
+  const policy = /^ +Content-Security-Policy: (.+)$/m.exec(
+    await readFile(new URL("_headers", dist), "utf8"),
+  )?.[1];
+  if (!policy) throw new Error("dist/_headers has no Content-Security-Policy");
+  const headers = { "Content-Security-Policy": policy };
   await context.route("**", (route) => route.abort());
   await context.route(`${baseURL}/**`, async (route) => {
     let { pathname } = new URL(route.request().url());
     if (pathname.endsWith("/")) pathname += "index.html";
     const path = fileURLToPath(new URL(`.${pathname}`, dist));
     try {
-      await route.fulfill({ path });
+      await route.fulfill({ path, headers });
     } catch {
-      await route.fulfill({ status: 404 });
+      const notFound = fileURLToPath(new URL("404.html", dist));
+      await route.fulfill({ status: 404, path: notFound, headers });
     }
   });
 });
@@ -371,6 +378,19 @@ test("the page hydrates with no console error or uncaught exception", async ({
   // wait, an error in such an effect could come too late to be seen.
   await expectStarfieldDrawn(page);
   expect(errors).toEqual([]);
+});
+
+test("an unknown address says so, and leads back to the page", async ({
+  page,
+}) => {
+  const response = await page.goto("/no-such-page");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Page not found",
+  );
+  expect(await axeViolations(page)).toEqual([]);
+  await page.getByRole("link", { name: /resume/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(resume.name);
 });
 
 test("the starfield is drawn once the page has hydrated", async ({ page }) => {
