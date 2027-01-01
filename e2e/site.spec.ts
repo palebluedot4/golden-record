@@ -27,13 +27,14 @@ test.beforeEach(async ({ context, baseURL }) => {
   });
 });
 
-/** Returns what a crawler reads: title, description and Open Graph tags. */
+/** Returns what a crawler reads: title, description, address and Open Graph. */
 async function head(page: Page) {
   return {
     title: await page.title(),
     description: await page
       .locator('meta[name="description"]')
       .getAttribute("content"),
+    canonical: await page.locator('link[rel="canonical"]').getAttribute("href"),
     openGraph: await page
       .locator('meta[property^="og:"]')
       .evaluateAll((metas) =>
@@ -205,6 +206,7 @@ test.describe("without JavaScript", () => {
     const built = await head(page);
     expect(built.title).not.toBe("");
     expect(built.description).toBeTruthy();
+    expect(built.openGraph).toContainEqual(["og:url", built.canonical]);
     expect(built.openGraph.map(([property]) => property)).toEqual([
       "og:type",
       "og:url",
