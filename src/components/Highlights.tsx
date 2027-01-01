@@ -117,23 +117,28 @@ export function Highlights() {
     if (!list.current || !isMotionAllowed) return undefined;
     let isArmed = true;
     let isLoading = true;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        // A row that only touches the viewport's edge intersects at ratio 0.
-        const isShown = entry.isIntersecting && entry.intersectionRatio > 0;
-        if (isShown && isArmed) {
-          isArmed = false;
-          setIsAway(false);
-          // Read now: the updater runs later, once isLoading has changed.
-          const delay = isLoading ? loadCountDelay : 0;
-          setCount((previous) => ({ cycle: previous.cycle + 1, delay }));
-        } else if (!isShown && !isArmed) {
-          isArmed = true;
-          setIsAway(true);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          // A row that only touches the viewport's edge intersects at ratio 0.
+          const isShown = entry.isIntersecting && entry.intersectionRatio > 0;
+          if (isShown && isArmed) {
+            isArmed = false;
+            setIsAway(false);
+            // Read now: the updater runs later, once isLoading has changed.
+            const delay = isLoading ? loadCountDelay : 0;
+            setCount((previous) => ({ cycle: previous.cycle + 1, delay }));
+          } else if (!isShown && !isArmed) {
+            isArmed = true;
+            setIsAway(true);
+          }
+          isLoading = false;
         }
-        isLoading = false;
-      }
-    });
+      },
+      // Not 0, at which a row that first only touches the edge and then comes
+      // into view is reported once, for the touch.
+      { threshold: 0.01 },
+    );
     observer.observe(list.current);
     return () => {
       observer.disconnect();
