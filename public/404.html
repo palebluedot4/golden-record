@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Cloudflare serves this for every address that does not exist. Vite copies it
+     as it is, so it cannot link the stylesheet, whose name has a hash. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found | Bruce Yeh</title>
+    <meta name="theme-color" content="#0a0514" />
+    <style>
+      html {
+        color-scheme: dark;
+        background: #0a0514;
+      }
+      body {
+        display: grid;
+        place-content: center;
+        box-sizing: border-box;
+        min-height: 100vh;
+        margin: 0;
+        padding: 24px;
+        color: #ece6f5;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        line-height: 1.6;
+        text-align: center;
+      }
+      a {
+        color: #f4d03f;
+      }
+      a:focus-visible {
+        outline: 2px solid #f4d03f;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p>There is no page at this address.</p>
+      <p><a href="/">Go to Bruce Yeh's resume</a></p>
+    </main>
+  </body>
+</html>
