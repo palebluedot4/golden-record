@@ -1,20 +1,39 @@
-import { StrictMode, useState } from "react";
+import { StrictMode } from "react";
+import { Education } from "./components/Education.tsx";
+import { Experience } from "./components/Experience.tsx";
+import { Hero } from "./components/Hero.tsx";
+import { HowIWork } from "./components/HowIWork.tsx";
+import { Section } from "./components/Section.tsx";
+import { SectionNav } from "./components/SectionNav.tsx";
+import { SelectedWork } from "./components/SelectedWork.tsx";
+import { resume } from "./content/resume.ts";
+import { usePointerLight } from "./pointer.ts";
+import { Starfield } from "./Starfield.tsx";
 
-/** A placeholder that proves the toolchain works; the first page replaces it. */
 function App() {
-  const [isOpen, setIsOpen] = useState(true);
+  usePointerLight();
 
+  const { contact } = resume;
   return (
-    <main>
-      <button
-        type="button"
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        {isOpen ? "Hide" : "Show"} the details
-      </button>
-      {isOpen && <p>It works.</p>}
-    </main>
+    <>
+      <Starfield />
+      <Hero />
+      <SectionNav />
+      <main className="main">
+        <SelectedWork />
+        <Experience />
+        <HowIWork />
+        <Education />
+        <Section id="contact" heading={contact.heading} className="contact">
+          <p className="reveal">
+            <a className="mailto" href={contact.href}>
+              {contact.text}
+            </a>
+          </p>
+        </Section>
+      </main>
+      <footer className="footer">{resume.footer}</footer>
+    </>
   );
 }
 
