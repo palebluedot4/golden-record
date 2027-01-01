@@ -6,6 +6,7 @@ decides:
   - public/_headers
   - public/404.html
   - .github/workflows/deploy.yml
+  - .github/workflows/e2e.yml
   - package.json
   - pnpm-workspace.yaml
 watches: cf, wrangler
@@ -13,7 +14,7 @@ watches: cf, wrangler
 
 # Hosting the site on its own domain for nothing beyond the domain fee
 
-Read on 2027-01-01, without signing in to Cloudflare. Nothing was deployed or tried on a live domain. "Ran" marks what was tried here that day, with `cf` 1.4.0.
+Read on 2027-01-01, without signing in to Cloudflare. The first deploy followed the same evening, by hand, and what it settled is marked "deployed". "Ran" marks what was tried here that day, with `cf` 1.4.0.
 "Judgment" marks my own conclusion. UNVERIFIED marks a claim I could not confirm at a primary source.
 The owner chose the recommendation on 2027-01-01. The addresses are in [domain-layout.md](domain-layout.md).
 
@@ -125,7 +126,7 @@ Cloudflare Pages was not compared: "If you are starting a new project, use Worke
 | `TXT` | `@`      | `v=spf1 -all`                    |
 | `TXT` | `_dmarc` | `v=DMARC1; p=reject; sp=reject;` |
 
-Whether the dashboard accepts `.` as a mail server is UNVERIFIED; without it, the two `TXT` records do most of the work. **If forwarding is added later:** [Email Routing](https://developers.cloudflare.com/email-service/) is on the Free plan. Delete the null `MX` first, because such a domain "MUST NOT advertise any other MX", and let Cloudflare replace the SPF record. DMARC can stay.
+The API takes `.` as the mail server (deployed). **If forwarding is added later:** [Email Routing](https://developers.cloudflare.com/email-service/) is on the Free plan. Delete the null `MX` first, because such a domain "MUST NOT advertise any other MX", and let Cloudflare replace the SPF record. DMARC can stay.
 
 ## 4. The deploy path
 
@@ -152,7 +153,7 @@ Whether the dashboard accepts `.` as a mail server is UNVERIFIED; without it, th
 - **Use the directory form.** `cf deploy ./dist` "skips the build and deploys the files as an assets-only Worker" and uses the settings in `cloudflare.config.ts` ([docs](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory)). So the Cloudflare Vite plugin is **not needed**, and the prerender step in `vite.config.ts` stays untouched.
 - **Do not run `cf init .`, and never run `cf` without the configuration committed.** `cf init .` adds the Vite plugin, edits `vite.config.ts` and turns observability on ([docs](https://developers.cloudflare.com/cf/get-started/first-worker/#start-from-an-existing-project)). Without `cloudflare.config.ts`, CI would do the same "without asking".
 - **Size:** `cf` unpacks to 21 MB, and both tools bring `workerd` (154 MB on Linux), `miniflare` and `sharp`, whose `libvips` is LGPL-3.0. None of it reaches the site.
-- **Scripts.** pnpm fails an install with unreviewed build scripts ([`strictDepBuilds`](https://pnpm.io/settings/build)), so the answer `false` must be written down. The `workerd` script only checks the binary, or downloads it if the platform package is missing (read in its `install.js`, 1.20261217.1). Without it, `cf deploy ./dist --dry-run` passes (ran); an upload was not tried.
+- **Scripts.** pnpm fails an install with unreviewed build scripts ([`strictDepBuilds`](https://pnpm.io/settings/build)), so the answer `false` must be written down. The `workerd` script only checks the binary, or downloads it if the platform package is missing (read in its `install.js`, 1.20261217.1). Without it, `cf deploy ./dist --dry-run` passes (ran), and so does an upload (deployed).
 
 ### Configuration
 
@@ -206,7 +207,7 @@ React hydrates this page, so its HTML must arrive unchanged.
 | AI crawlers               | All allowed for new domains ([docs](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/))                                                                                                 | The owner's choice   |
 | `robots.txt`              | Without one, a Free domain serves a "Content Signals Policy" with no preferences ([docs](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/))                                       | Leave, or add one    |
 
-**Do these touch a Worker's static assets?** UNVERIFIED. Obfuscation skips HTML "specifically added by a Worker", which does not clearly cover assets. A [blog post](https://medium.com/swlh/cloudflare-pages-and-react-hydration-problems-only-on-custom-domain-957f5598ebe8) (secondary) reports broken React hydration from it on Cloudflare Pages, only on the custom domain. So turn it off and compare the served HTML. Do not use `Cache-Control: no-transform` instead: it also [disables compression](https://developers.cloudflare.com/cache/concepts/cache-control/).
+**Do these touch a Worker's static assets?** Not with the settings above: the served HTML, script and stylesheet were identical to `dist/` (deployed). What they do when on is UNVERIFIED. Obfuscation skips HTML "specifically added by a Worker", which does not clearly cover assets. A [blog post](https://medium.com/swlh/cloudflare-pages-and-react-hydration-problems-only-on-custom-domain-957f5598ebe8) (secondary) reports broken React hydration from it on Cloudflare Pages, only on the custom domain. So turn it off and compare the served HTML. Do not use `Cache-Control: no-transform` instead: it also [disables compression](https://developers.cloudflare.com/cache/concepts/cache-control/).
 
 ## 6. Response headers
 
@@ -228,7 +229,7 @@ They are in [public/_headers](../../public/_headers).
 
 ## Unverified and limits
 
-- Everything marked UNVERIFIED above. The first deploy settles most of it: the token scope, an upload without `workerd`'s install script, and the zone features.
+- Everything marked UNVERIFIED above. Of these, the first deploy from CI settles the token's scope.
 - UNVERIFIED: what happens when a Free account uses up its Workers Builds minutes. Not used here.
 - I saw no signed-in dashboard: names and places of settings are from the documentation.
 - Prices and terms are as shown to a visitor on the day above.
