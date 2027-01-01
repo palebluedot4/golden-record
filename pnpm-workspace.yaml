@@ -16,6 +16,11 @@ savePrefix: ""
 # installing. Only `make tools` installs.
 verifyDepsBeforeRun: error
 
+# Install scripts that were read and refused. workerd's only checks its binary,
+# or downloads it when the platform's package is missing.
+allowBuilds:
+  workerd: false
+
 overrides:
   # GHSA-238p-pmpm-9mq7: prototype pollution in KaTeX, fixed in 0.18.2. It
   # comes with markdownlint, which never calls it. Remove once markdownlint
