@@ -4,3 +4,4 @@ pnpm-lock.yaml
 
 # This project's own, below this line, such as a third-party skill, which stays
 # as installed so that an update shows a clean diff.
+.claude/skills/humanizer/
