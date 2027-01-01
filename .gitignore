@@ -22,3 +22,6 @@ CLAUDE.local.md
 .claude/worktrees/
 
 # This project's own, below this line
+
+# What `cf deploy` builds, a dry run included
+/.cloudflare/
