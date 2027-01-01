@@ -1,12 +1,14 @@
 # golden-record
 
-Bruce Yeh's personal website.
+Bruce Yeh's resume website, built with React and TypeScript and served by Cloudflare
+Workers.
 
 [![CI](https://github.com/palebluedot4/golden-record/actions/workflows/ci.yml/badge.svg)](https://github.com/palebluedot4/golden-record/actions/workflows/ci.yml)
 
-Not published from here yet: the same page is live at
-[palebluedot4.github.io](https://palebluedot4.github.io/), from an older
-repository. Issues are welcome; pull requests are not expected.
+The site is live at [resume.palebluedot4.dev](https://resume.palebluedot4.dev/). It is
+one page, rendered to HTML when it is built, so it can be read without JavaScript.
+
+Issues are welcome; pull requests are not expected.
 
 ## Quick start
 
@@ -19,7 +21,8 @@ make setup
 pnpm dev
 ```
 
-Then open <http://localhost:5173>.
+Then open <http://localhost:5173>. The text of the resume is in
+[src/content/resume.ts](src/content/resume.ts).
 
 ## Development
 
@@ -30,8 +33,11 @@ make e2e    # browser tests; run make browser first, and after a Playwright upda
 make help   # everything else
 ```
 
-The site is React and TypeScript, built by [Vite](https://vite.dev/) into static
-files. The checks come from [nebula](https://github.com/palebluedot4/nebula), my
+A pull request runs the checks and the browser tests, and merging it into `main`
+deploys the site. Why it is hosted this way is in
+[docs/research/hosting.md](docs/research/hosting.md).
+
+The checks come from [nebula](https://github.com/palebluedot4/nebula), my
 project template, and `make template-update` takes its changes. That and
 `make outdated` need [uv](https://docs.astral.sh/uv/).
 
@@ -41,7 +47,7 @@ Claude Code needs here is in [docs/harness.md](docs/harness.md).
 ## About the name
 
 The Golden Records on the two Voyager probes introduce humanity to whoever may
-find them; a personal website does the same for one person. Each record's cover
+find them; a resume does the same for one person. Each record's cover
 [places the Sun among 14 pulsars](https://science.nasa.gov/mission/voyager/golden-record-cover/),
 and Voyager 1, which carries one of the two, took the Pale Blue Dot photograph.
 
