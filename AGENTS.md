@@ -18,6 +18,8 @@ in `README.md`.
   Claude stops.
 - `make fmt`: formats and fixes everything in place.
 - `make setup`: installs the pinned tools and the git hook. The user runs it.
+- `make e2e`: the browser tests. The agent sandbox cannot start a browser, so the user
+  or CI runs them: ask after a change to what the page shows or does.
 - `make help`: the rest.
 - `pnpm dev`: Vite's development server.
 
