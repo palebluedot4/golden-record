@@ -27,8 +27,10 @@ function useReveal(ref: RefObject<HTMLElement | null>): void {
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) reveal();
       },
-      // A little above the bottom edge, so that the fade is not out of sight.
-      { rootMargin: "0px 0px -10% 0px" },
+      // A little above the bottom edge, so that the fade is not out of sight. In
+      // pixels: a share of a very tall viewport is more than the last section
+      // can scroll up.
+      { rootMargin: "0px 0px -48px 0px" },
     );
     const stop = () => {
       observer.disconnect();
