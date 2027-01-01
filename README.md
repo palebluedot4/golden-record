@@ -4,8 +4,9 @@ Bruce Yeh's personal website.
 
 [![CI](https://github.com/palebluedot4/golden-record/actions/workflows/ci.yml/badge.svg)](https://github.com/palebluedot4/golden-record/actions/workflows/ci.yml)
 
-Not published yet: the only page is a placeholder. Issues are welcome; pull
-requests are not expected.
+Not published from here yet: the same page is live at
+[palebluedot4.github.io](https://palebluedot4.github.io/), from an older
+repository. Issues are welcome; pull requests are not expected.
 
 ## Quick start
 
@@ -46,5 +47,7 @@ and Voyager 1, which carries one of the two, took the Pale Blue Dot photograph.
 ## License
 
 Copyright 2027 Bruce Yeh. All rights reserved. The source is public to read, but
-no license is granted beyond what GitHub's Terms of Service require. The tooling
-comes from nebula, which is Apache-2.0.
+no license is granted beyond what GitHub's Terms of Service require. Not mine are
+the icons of the profile links, which are from
+[Font Awesome Free](https://fontawesome.com/license/free) under CC BY 4.0. The
+tooling comes from nebula, which is Apache-2.0.
