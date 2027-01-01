@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { resume } from "../content/resume.ts";
 import { glyphs } from "../icons.tsx";
+import { onPlainClick } from "../links.ts";
 import { staggerStyle, useMotionAllowed } from "../motion.ts";
 import { goToEvidence } from "../scroll.ts";
 
@@ -158,10 +159,9 @@ export function Highlights() {
               <a
                 className="card lit stat"
                 href={item.href}
-                onClick={(event) => {
-                  event.preventDefault();
+                onClick={onPlainClick(() => {
                   goToEvidence(target);
-                }}
+                })}
               >
                 <span className="stat-figure">
                   <CountUp

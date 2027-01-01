@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { resume } from "../content/resume.ts";
+import { onPlainClick } from "../links.ts";
 import {
   centerInList,
   currentSection,
@@ -72,10 +73,7 @@ export function SectionNav() {
           <a
             className="nav-home"
             href={`#${topId}`}
-            onClick={(event) => {
-              event.preventDefault();
-              goToTop();
-            }}
+            onClick={onPlainClick(goToTop)}
           >
             {resume.name}
           </a>
@@ -85,10 +83,9 @@ export function SectionNav() {
             <a
               href={`#${section.id}`}
               aria-current={active === section.id ? "true" : undefined}
-              onClick={(event) => {
-                event.preventDefault();
+              onClick={onPlainClick(() => {
                 goToSection(section.id);
-              }}
+              })}
             >
               {section.label}
             </a>

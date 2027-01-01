@@ -1,6 +1,6 @@
 import { type Resume, resume } from "../content/resume.ts";
 import { glyphs, icons } from "../icons.tsx";
-import { newTab } from "../links.ts";
+import { newTab, onPlainClick } from "../links.ts";
 import { goToSection } from "../scroll.ts";
 import { topId } from "../sections.ts";
 import { Highlights } from "./Highlights.tsx";
@@ -59,10 +59,9 @@ export function Hero() {
       <a
         className="cue"
         href="#selected-work"
-        onClick={(event) => {
-          event.preventDefault();
+        onClick={onPlainClick(() => {
           goToSection("selected-work");
-        }}
+        })}
       >
         <span className="visually-hidden">{resume.scrollCue}</span>
         <span className="cue-track" aria-hidden="true">

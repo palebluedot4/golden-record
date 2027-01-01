@@ -426,6 +426,41 @@ test("moving the page during a jump, with no input to show for it, leaves it the
   expect(await page.evaluate(() => window.scrollY)).toBe(taken);
 });
 
+// The browser's own way to open a link in a new tab.
+for (const { kind, name, from } of [
+  { kind: "the scroll cue", name: resume.scrollCue, from: "#top" },
+  {
+    kind: "a highlight",
+    name: resume.highlights.items[0].label,
+    from: "#top",
+  },
+  {
+    kind: "a nav item",
+    name: resume.education.heading,
+    from: "#selected-work",
+  },
+  { kind: "the nav's name", name: resume.name, from: "#selected-work" },
+])
+  test(`Control- or Command-clicking ${kind} opens it in a new tab`, async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/");
+    await expectHydrated(page);
+    // The nav shows only once the page has scrolled.
+    await page
+      .locator(from)
+      .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    const link = page.getByRole("link", { name });
+    const [tab] = await Promise.all([
+      context.waitForEvent("page", { timeout: 5000 }),
+      link.click({ modifiers: ["ControlOrMeta"] }),
+    ]);
+    await tab.close();
+    // A jump would have moved focus to its target.
+    await expect(link).toBeFocused();
+  });
+
 test.describe("on a short window", () => {
   // A 1366 x 600 screen, less the browser's own bars.
   test.use({ viewport: { width: 1366, height: 460 } });
