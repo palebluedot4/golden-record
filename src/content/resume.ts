@@ -216,8 +216,8 @@ export const resume = {
         href: "#campaign-peaks",
       },
       {
-        figure: "~55% less time",
-        label: "time-critical bulk import",
+        figure: "~55%",
+        label: "less time for a time-critical bulk import",
         href: "#bulk-import",
       },
       {
