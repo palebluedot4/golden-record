@@ -1,0 +1,20 @@
+# Written by Copier. Never edit it by hand: `make template-update` reads it to
+# find what the template changed.
+_commit: v0.1.4
+_src_path: gh:palebluedot4/nebula
+ci: true
+commit_scopes: []
+description: Bruce Yeh's personal website
+extra_permissions: {}
+github_owner: palebluedot4
+is_new: true
+languages:
+- typescript
+license: none
+local_ports: true
+name_origin: The Golden Records on the two Voyager probes introduce humanity to whoever
+    finds them. A personal website does the same for one person.
+project_name: golden-record
+public: true
+react: true
+scale: One maintainer, a small public website, no uptime promise.
