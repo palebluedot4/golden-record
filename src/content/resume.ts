@@ -175,7 +175,7 @@ export const resume = {
   headline: "Senior Backend Engineer",
   focus: { label: "Focus", items: ["Go", "Cloud platform & reliability"] },
   summary:
-    "Backend engineer in Go who also built the cloud platform the services run on: from APIs and PostgreSQL tuning to Terraform, CI/CD and zero-downtime releases.",
+    "Backend engineer in Go who also built the cloud platform the services run on. My work covers APIs, PostgreSQL tuning, Terraform, CI/CD and zero-downtime releases.",
   location: "Taipei, Taiwan",
   links: {
     label: "Social media and contact links",
@@ -216,7 +216,7 @@ export const resume = {
         href: "#campaign-peaks",
       },
       {
-        figure: "~55% faster",
+        figure: "~55% less time",
         label: "time-critical bulk import",
         href: "#bulk-import",
       },
@@ -241,7 +241,7 @@ export const resume = {
             kind: "problem",
             term: "Problem",
             detail:
-              "The company's services ran on manually managed infrastructure, about ten years old, with nobody owning it.",
+              "The company's services ran on infrastructure that was about ten years old, managed by hand and owned by nobody.",
           },
           {
             kind: "action",
@@ -294,13 +294,13 @@ export const resume = {
             kind: "action",
             term: "Diagnosis",
             detail:
-              "Measured it at the peak. Latency rose 4–5× while CPU was at 10–15%, and the ENA `bw_in_allowance_exceeded` counters kept climbing (`ethtool`), so the burstable network was being throttled. Scale-out also lagged ~4–6 min: the target-tracking threshold (2,200 req/min per instance) sat well above the measured safe load of 1,200–1,600, and each new instance then waited 150 s for the load balancer's health check (5 checks × 30 s) before it received any traffic.",
+              "At the peak, latency rose 4–5× while CPU was at 10–15%, and the ENA `bw_in_allowance_exceeded` counters kept climbing (`ethtool`), so the burstable network was being throttled. Scale-out also lagged ~4–6 min: the target-tracking threshold (2,200 req/min per instance) sat well above the measured safe load of 1,200–1,600, and each new instance then waited 150 s for the load balancer's health check (5 checks × 30 s) before it received any traffic.",
           },
           {
             kind: "action",
             term: "What I did",
             detail:
-              "The new ECS platform fixed the scaling lag: three overlapping scaling policies became per-task targets; a new instance's warm-up went from 180 s to 60 s, and it receives traffic after 20 s of health checks instead of 150 s. Measured: a new task takes traffic within 30 s when a host has room, and new hosts launch in ~2 min, several at once. For each campaign I designed and run a Surge Mode: a Terraform variable overlay that moves the fleet to 100% On-Demand compute-optimized Graviton (`c9g.medium`: no CPU credits, and over twice the baseline network bandwidth of `t3.medium`), pre-warms capacity, rolls instances with zero downtime (instance refresh at 100% min-healthy, managed draining, and a 100% task floor), and reverts the same day.",
+              "The new ECS platform fixed the scaling lag: three overlapping scaling policies became per-task targets; a new instance's warm-up went from 180 s to 60 s, and it receives traffic after 20 s of health checks instead of 150 s. Measured: a new task takes traffic within 30 s when a host has room, and new hosts launch in ~2 min, several at once. I designed a Surge Mode and run it for each campaign: a Terraform variable overlay that moves the fleet to 100% On-Demand compute-optimized Graviton (`c9g.medium`: no CPU credits, and over twice the baseline network bandwidth of `t3.medium`), pre-warms capacity, rolls instances with zero downtime (instance refresh at 100% min-healthy, managed draining, and a 100% task floor), and reverts the same day.",
           },
           {
             kind: "result",
@@ -330,18 +330,18 @@ export const resume = {
             kind: "action",
             term: "What I did",
             detail:
-              "Rebuilt it as a streaming pipeline: Go iterators feed a bounded channel to a pool of 10 concurrent database workers that stops on the first error, so memory stays constant whatever the file size. Made it asynchronous, with status tracking and cancellation, and a Redis lock (`SETNX` per tier) so tiers import in parallel while the same tier can never run twice at once.",
+              "Rebuilt it as a streaming pipeline: Go iterators feed a bounded channel to a pool of 10 concurrent database workers that stops on the first error. Made it asynchronous, with status tracking and cancellation, and a Redis lock (`SETNX` per tier) so tiers import in parallel while the same tier can never run twice at once.",
           },
           {
             kind: "result",
             term: "Results",
             detail: [
-              "All tiers now import at once: the whole release is done in ~6m34s, the time of the largest tier, instead of 14m40s one after another (~55% faster).",
+              "All tiers now import at once: the whole release is done in ~6m34s, the time of the largest tier, instead of 14m40s one after another (~55% less time).",
               "Memory held constant whatever the file size.",
             ],
           },
         ],
-        excerpt: "~55% faster",
+        excerpt: "~55% less time",
         stack: [
           "Go",
           "goroutines & channels",
@@ -387,7 +387,7 @@ export const resume = {
             name: "Backend",
             items: [
               "Rebuilt the time-critical bulk import of large official data releases as a streaming pipeline (see Selected work).",
-              "Cut a critical daily report from 11h 24m to 14m 22s (~98%) by moving its reads off the PostgreSQL primary onto the Amazon Redshift warehouse (fed by an existing ETL pipeline) and batching its writes; for two sibling reports, which also narrowed one's aggregation to a 7-day window, runtimes dropped from 23 min to 20 s and from 51 min to under 2 min.",
+              "Cut a critical daily report from 11h 24m to 14m 22s (~98%) by moving its reads off the PostgreSQL primary onto the Amazon Redshift warehouse (fed by an existing ETL pipeline) and batching its writes. Two sibling reports, one of which also got a narrower 7-day aggregation window, dropped from 23 min to 20 s and from 51 min to under 2 min.",
               "Built the main API's ES256 JWT/JWKS validation on my own and migrated it from a legacy token without forcing anyone to sign in again: both tokens were accepted side by side (JWT first, legacy as the fallback), and the legacy path was removed only after a forced app update and its 3-month maximum token lifetime.",
               "Co-designed table partitioning and indexing for high-growth tables, validated through execution-plan analysis.",
               "Co-develop the main API, the back-office CMS and 8 supporting services (Go, Python), including webhook integrations, batch jobs and async processing over SQS.",
@@ -416,13 +416,13 @@ export const resume = {
             name: "Platform & reliability",
             items: [
               "Independently designed and built the new AWS ECS platform in Terraform and migrated the services onto it (see Selected work).",
-              "Designed and run the Surge Mode for campaign peaks (see Selected work).",
+              "Designed the Surge Mode for campaign peaks, and run it for each campaign (see Selected work).",
               "Built the infrastructure delivery pipeline: a PR-based Terraform workflow with path-filtered plans, where the reviewed plan is the one applied, plus weekly drift detection, and 26 Terratest tests against real AWS.",
               "Rebuilt the container images of 8 services on one Dockerfile template. Go cross-compiles natively, so the builder stage runs on the CI runner's own x86 (`FROM --platform=$BUILDPLATFORM`) and emits linux/arm64 binaries for Graviton through GOOS/GOARCH, with no QEMU emulation. Toolchains and base images are pinned, and the private-module token is passed as a BuildKit secret mount instead of a build argument, so the layer cache exported to ECR never holds it. CI runs on Spot instances that get replaced, so a cache on the runner's disk rarely survived; an ECR registry cache that exports every layer (`mode=max`) is now shared across runners. On the main API the image shrank ~45% and the build ~36%.",
-              "Replaced SSH-to-EC2 deploys for 8 services with one Drone pipeline template (Jsonnet): buildx images pushed to per-environment ECR, a new ECS task definition rolled out, and success reported only once the service is stable. With health checks, SIGTERM graceful shutdown and the ECS deployment circuit breaker, a 30+ minute manual deploy became an automatic one that rolls back on failure (a deliberately broken image rolled back in ~4 min, with the old tasks serving throughout), ending the old process's repeated mistakes, such as a deploy that finished with the wrong version still running.",
-              "Wrote a self-healing Lambda (EventBridge-driven, with a 5-minute sweep and a dead-letter queue) that reclaims empty instances stuck in scale-in within minutes: left alone they waited up to an hour in `Terminating:Wait`, or indefinitely when scale-in protection was not released. Added a capacity-shortfall alarm.",
+              "Replaced SSH-to-EC2 deploys for 8 services with one Drone pipeline template (Jsonnet): buildx images pushed to per-environment ECR, a new ECS task definition rolled out, and success reported only once the service is stable. With health checks, SIGTERM graceful shutdown and the ECS deployment circuit breaker, a 30+ minute manual deploy became an automatic one that rolls back on failure: a deliberately broken image rolled back in ~4 min, with the old tasks serving throughout. That ended the old process's repeated mistakes, such as a deploy that finished with the wrong version still running.",
+              "Wrote a self-healing Lambda (EventBridge-driven, with a 5-minute sweep and a dead-letter queue) that, within minutes, reclaims empty instances stuck in scale-in. Left alone, they waited up to an hour in `Terminating:Wait`, or indefinitely when scale-in protection was not released. Added a capacity-shortfall alarm.",
               "Put ECR under lifecycle policies, with immutable tags and scan-on-push, replacing a repository that had grown past 40 GB with no cleanup and cutting ECR cost ~88%; each environment now pulls from a repository in its own region, with no cross-region transfer.",
-              "Moved the CMS front end's hosting from Azure Blob to Cloudflare R2, then, so that an outage at one provider can never leave operations without the CMS, built a backup that does not depend on Cloudflare: a private S3 origin (versioning, encryption, Block Public Access) behind CloudFront with origin access control and Route 53, in Terraform for all three environments, with CI deploying every release to both R2 and S3.",
+              "Moved the CMS front end's hosting from Azure Blob to Cloudflare R2, then built a backup that does not depend on Cloudflare, so that an outage at one provider does not leave operations without the CMS. The backup is a private S3 origin (versioning, encryption, Block Public Access) behind CloudFront with origin access control and Route 53, in Terraform for all three environments, and CI deploys every release to both R2 and S3.",
             ],
             stack: [
               "AWS ECS (container orchestration)",
@@ -448,7 +448,7 @@ export const resume = {
             id: "security",
             name: "Security",
             items: [
-              "Ended a decade of unowned vulnerability debt. The old fleet ran one ancient AMI that had been patched in place with package updates for ten years; I replaced it with the latest ECS-optimized AMI, resolved from AWS's SSM parameter, which cleared 1,052 CVEs (413 Critical/High). That turned a one-time cleanup into continuous patching: each new AMI shows up as Terraform drift, I evaluate it and roll it out, and the 21-day maximum instance lifetime and every deploy replace instances, so vulnerabilities no longer pile up on a frozen image.",
+              "The old fleet ran one AMI that had been patched in place with package updates for ten years, with nobody responsible for its vulnerabilities. I replaced it with the latest ECS-optimized AMI, resolved from AWS's SSM parameter, which cleared 1,052 CVEs (413 Critical/High). Patching is now continuous: each new AMI shows up as Terraform drift, I evaluate it and roll it out, and the 21-day maximum instance lifetime and every deploy replace instances, so vulnerabilities no longer pile up on a frozen image.",
               "Moved the migrated services off a shared security group with 32 inbound rules, including SSH open to the internet, onto dedicated groups that allow only SSH from the VPN and, from inside the VPC, the load balancer's traffic to the containers' bridge-mode ports; deleted 16 unused security groups.",
               "Replaced static AWS keys with short-lived role credentials (OIDC for the Terraform CI, ECS task roles for workloads); removed an auth key and device tokens from the logs, cutting log ingestion ~42%; and gated merges on static analysis and image scan-on-push.",
             ],
@@ -523,5 +523,5 @@ export const resume = {
     href: emailHref,
     text: "bruce14sparky@gmail.com",
   },
-  footer: "© 2025–2026 Bruce Yeh",
+  footer: "© 2025–2027 Bruce Yeh",
 } as const satisfies Resume;
