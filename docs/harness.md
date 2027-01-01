@@ -41,7 +41,8 @@ tests" are in the template's repository, which `.copier-answers.yml` names.
 - **Why:** A command that writes or reaches further than its task. `bin/`,
   `node_modules/` and `.githooks/` are read-only in it, because the hooks run
   programs from there outside it. Anthropic advises a sandbox
-- **Proof:** None yet in this project
+- **Proof:** Seen on 2027-01-01: it stopped Copier, run by Claude, from writing to its
+  cache in the home directory
 - **Misses:** File tools, hooks, `git push` and some `gh` commands run outside it. The
   largest gap is the Stop hook: it runs `make check`, and with it any test or script
   that Claude wrote, with the user's own rights
@@ -102,7 +103,8 @@ tests" are in the template's repository, which `.copier-answers.yml` names.
 ### Stop hook, `.claude/hooks/stop-check.sh`
 
 - **Why:** An agent that finishes on a red gate. Anthropic's advice, as above
-- **Proof:** The template's tests
+- **Proof:** The template's tests. Seen here on 2027-01-01: Claude stopped while tools
+  were missing, and the hook reported the failed `make check`
 - **Misses:** It reports a failure once per tree and then lets go. A crash or a
   timeout lets go too. It runs after a commit, not before. It checks the worktree that
   Claude is in, and not those of its subagents

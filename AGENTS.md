@@ -8,8 +8,9 @@ in `README.md`.
 - **Scale:** One maintainer, a small public website, no uptime promise.
   Size every design to this, and say what growth would change the choice.
 - Ask before you push, deploy, pay for anything or turn on a metered service.
-- This repository is public. No secret, personal detail or private name goes in
-  it, commit messages included.
+- This repository is public. A personal detail of the owner goes in it only after
+  they agreed to publish it. No secret and no private name goes in it, commit
+  messages included.
 
 ## Commands
 
@@ -73,7 +74,8 @@ list wins.
 
 - Before calling a change finished, use the `review-change` skill. It picks the
   level, and for a small change that is no review.
-  Also important in this project: nothing more yet.
+  Also important in this project: every claim about the owner, which must be true
+  and confirmed by them.
 - `docs/harness.md` says why each control on this work exists. Read it before you
   change one.
 
