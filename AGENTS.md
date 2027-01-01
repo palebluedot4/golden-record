@@ -8,6 +8,8 @@ in `README.md`.
 - **Scale:** One maintainer, a small public website, no uptime promise.
   Size every design to this, and say what growth would change the choice.
 - Ask before you push, deploy, pay for anything or turn on a metered service.
+- `main` changes only through a pull request on which `check` and `e2e` pass. To merge
+  one is to deploy the site. A ruleset on GitHub enforces the first.
 - This repository is public. A personal detail of the owner goes in it only after
   they agreed to publish it. No secret and no private name goes in it, commit
   messages included.
