@@ -93,6 +93,16 @@ tests" are in the template's repository, which `.copier-answers.yml` names.
   tests
 - **Misses:** What no check looks at, such as whether a document is true
 
+### Browser tests, `make e2e` and `.github/workflows/e2e.yml`
+
+- **Why:** What the other tests cannot see: layout, scrolling, dialogs, motion, print,
+  accessibility and hydration. They are not in `make check`, because the sandbox cannot start
+  a browser
+- **Proof:** All passed on 2027-01-01, on macOS. CI has not run them yet
+- **Misses:** Browsers other than Chromium; the contrast of text over a gradient, as on
+  the cards, which axe cannot decide; and whatever Claude breaks between two runs, since
+  it cannot run them itself
+
 ### Format hook, `.claude/hooks/format.ts`
 
 - **Why:** A mistake found only at the gate, long after the edit that made it.

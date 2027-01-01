@@ -1,0 +1,9 @@
+{
+  // The browser tests: run by Node.js, with callbacks that run in the page.
+  "extends": "./tsconfig.node.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./.cache/tsconfig.e2e.tsbuildinfo",
+    "lib": ["ES2023", "DOM"]
+  },
+  "include": ["e2e"]
+}

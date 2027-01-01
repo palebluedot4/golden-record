@@ -24,8 +24,9 @@ Then open <http://localhost:5173>.
 ## Development
 
 ```sh
-make check  # every check, and a build into dist/
+make check  # the offline checks, and a build into dist/
 make fmt    # format and fix everything in place
+make e2e    # browser tests; run make browser first, and after a Playwright update
 make help   # everything else
 ```
 
