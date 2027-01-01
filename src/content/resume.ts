@@ -97,12 +97,6 @@ export interface Role {
   groups: readonly Group[];
 }
 
-/** One practice of how the owner works: its name, and what it means. */
-export interface Practice {
-  term: string;
-  detail: string;
-}
-
 /** A public project, shown as an example of how the owner works. */
 export interface Project {
   name: string;
@@ -162,8 +156,7 @@ export interface Resume {
   howIWork: {
     heading: string;
     text: string;
-    practices: readonly Practice[];
-    /** The label over each project the text cites as its example. */
+    /** The label over each project. */
     exampleLabel: string;
     projects: readonly Project[];
   };
@@ -467,41 +460,18 @@ export const resume = {
   },
   howIWork: {
     heading: "How I work",
-    text: "I practice harness engineering: I build with AI coding agents (Claude Code) and design the harness around them, guides that steer an agent before it acts and sensors that check its work after. I decide what ships, and I answer for it. pulsar is a public example.",
-    practices: [
-      {
-        term: "A runnable definition of done",
-        detail:
-          "One `make check` covers formatting, lint and tests. A Stop hook runs it before an agent may finish, and CI runs the checks again.",
-      },
-      {
-        term: "Lean context",
-        detail:
-          "`AGENTS.md` is a map, not an encyclopedia: every line has a reason to be there, and detail loads only when a task needs it. Decisions that are hard to reverse are recorded as ADRs.",
-      },
-      {
-        term: "Independent review",
-        detail:
-          "The agent that wrote the code does not judge it. One with a fresh context reviews the change.",
-      },
-      {
-        term: "Verifiers the agent did not write",
-        detail:
-          "Established tools judge the result, and a conformance suite where one exists. Mutation testing of the critical packages measures whether their tests would notice a bug.",
-      },
-      {
-        term: "Bounded autonomy",
-        detail:
-          "In a sandbox, an agent can work without asking at every step. Where there is none, a guard hook makes it ask before it changes infrastructure.",
-      },
-      {
-        term: "Evidence for every control",
-        detail:
-          "Each control states why it exists and what supports it. A repeated mistake becomes a rule, what must happen every time becomes a hook, and a skill I publish has an eval first. A control that no longer earns its place is removed.",
-      },
-    ],
+    text: "I build software with AI coding agents and design the harness around them: guides that steer an agent before it acts, and checks on its work after. I decide what ships, and I answer for it.",
     exampleLabel: "Example",
     projects: [
+      {
+        name: "nebula",
+        description:
+          "A template that gives a new project its checks, CI and Claude Code setup. Its own tests plant one mistake at a time, and the right check must catch it.",
+        link: {
+          href: "https://github.com/palebluedot4/nebula",
+          text: "github.com/palebluedot4/nebula",
+        },
+      },
       {
         name: "pulsar",
         description:

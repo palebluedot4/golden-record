@@ -3,7 +3,7 @@ import { type Project, resume } from "../content/resume.ts";
 import { glyphs, icons } from "../icons.tsx";
 import { newTab } from "../links.ts";
 import { forwardClick } from "../pointer.ts";
-import { breakAfterSlashes, withCode, withNames } from "../text.tsx";
+import { breakAfterSlashes, withCode } from "../text.tsx";
 import { Card } from "./primitives.tsx";
 import { Section } from "./Section.tsx";
 
@@ -46,27 +46,15 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
 }
 
 /**
- * Renders one gold card: the paragraph, with the projects it names marked, the
- * practices, and each project as an example of them.
+ * Renders one gold card: the paragraph, and each project as an example of it.
  */
 export function HowIWork() {
-  const { projects } = howIWork;
-  const names = projects.map((project) => project.name);
-
   return (
     <Section id="how-i-work" heading={howIWork.heading}>
       <Card tone="gold" className="outer how reveal">
-        <p className="prose">{withNames(howIWork.text, names)}</p>
-        <dl className="practices">
-          {howIWork.practices.map((practice) => (
-            <div key={practice.term} className="practice">
-              <dt>{practice.term}</dt>
-              <dd>{withCode(practice.detail)}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="prose">{howIWork.text}</p>
         <div className="how-examples">
-          {projects.map((project, index) => (
+          {howIWork.projects.map((project, index) => (
             <ProjectPanel key={project.name} project={project} index={index} />
           ))}
         </div>

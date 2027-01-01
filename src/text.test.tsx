@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
-import { breakAfterSlashes, withCode, withNames } from "./text.tsx";
+import { breakAfterSlashes, withCode } from "./text.tsx";
 
 function html(nodes: ReactNode): string {
   return renderToStaticMarkup(nodes);
@@ -24,24 +24,6 @@ describe("withCode", () => {
       expect(() => withCode(text)).toThrow("Unpaired backtick");
     },
   );
-});
-
-describe("withNames", () => {
-  test("marks each whole name outside code", () => {
-    expect(html(withNames("pulsar, pulsars and `pulsar`", ["pulsar"]))).toBe(
-      '<span class="name-ref">pulsar</span>, pulsars and <code>pulsar</code>',
-    );
-  });
-
-  test("takes a name literally, not as a pattern", () => {
-    expect(html(withNames("aXb a.b", ["a.b"]))).toBe(
-      'aXb <span class="name-ref">a.b</span>',
-    );
-  });
-
-  test("marks nothing when there are no names", () => {
-    expect(html(withNames("two words", []))).toBe("two words");
-  });
 });
 
 test("breakAfterSlashes lets an address wrap after each slash", () => {
