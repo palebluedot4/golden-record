@@ -21,6 +21,10 @@ CLAUDE.local.md
 .claude/settings.local.json
 .claude/worktrees/
 
+# Raw results of skill evals: they hold paths of this machine. The record is
+# results.md beside the cases
+**/.claude/skills/**/evals/results/
+
 # This project's own, below this line
 
 # What `cf deploy` builds, a dry run included
